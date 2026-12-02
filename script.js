@@ -565,6 +565,91 @@ document.addEventListener('DOMContentLoaded', () => {
       github: "https://github.com/Tamil01-star",
       live: "https://jarvis-ai-nine-lac.vercel.app/",
       tags: ["HTML/CSS", "JavaScript", "AI Integration"]
+    },
+    autoscope: {
+      title: "AutoScope — Self-Configuring Protocol Logic Analyzer",
+      badge: "✅ Completed",
+      desc: "Prototype Hardware Implementation: A self-configuring 7-channel digital logic analyzer built on ESP32 that captures real UART (ESP32 #1), I²C (BMP180), and SPI (MFRC522 RFID) signals, automatically identifies the protocol and parameters, and outputs live results to a 16x2 I²C LCD and USB Serial React dashboard.",
+      features: [
+        "7-channel ESP32 capture engine (CH1–CH7) observing live UART, I²C, and SPI communication signals without manual protocol selection.",
+        "Automatic protocol classification and parameter discovery (baud rate, clock frequency, data bits/parity/stop bits, CPOL/CPHA, slave address, ACK/NACK).",
+        "Dual output: local 16x2 I²C LCD status readout plus real-time HTML5 Canvas oscilloscope dashboard via USB Serial.",
+        "Multi-protocol packet decoder (HEX, ASCII, Decimal, Binary) with CSV/JSON export and fault diagnosis."
+      ],
+      duration: "Hackathon Prototype | ESP32 + BMP180 + MFRC522 + React/TS",
+      github: "https://github.com/Tamil01-star/self-configure-protocall",
+      tags: ["ESP32", "UART / I²C / SPI", "16x2 I²C LCD", "React", "HTML5 Canvas"]
+    },
+    vlsi: {
+      title: "High-Gain Four-Stage CMOS OTA with Hybrid Cascode Frequency Compensation",
+      badge: "✅ Completed",
+      desc: "Design and implementation of a high-gain four-stage Operational Transconductance Amplifier (OTA) using Hybrid Cascode Frequency Compensation (HCFC) to reliably drive wide-range capacitive loads in advanced CMOS nodes.",
+      features: [
+        "Four-stage CMOS OTA topology engineered for high DC gain and wide capacitive load stability.",
+        "Hybrid Cascode Frequency Compensation (HCFC) to maintain phase margin across varying load capacitances.",
+        "Comprehensive SPICE DC sweep, AC Bode frequency response, and multi-step transient simulations.",
+        "Automated waveform plotting and full technical project documentation."
+      ],
+      duration: "Academic Main Project | Team Size: 2 Members",
+      github: "https://github.com/Tamil01-star",
+      tags: ["Analog VLSI", "SPICE", "CMOS OTA", "Frequency Compensation"]
+    },
+    coreinterview: {
+      title: "ECE Core Interview Preparation Platform",
+      badge: "✅ Completed",
+      desc: "An interactive web platform tailored for Electronics and Communication Engineering students preparing for core technical and HR interviews across 20 specialized domains.",
+      features: [
+        "Covers 20 domains: VLSI, Verilog/HDL, Embedded Systems, Analog/Digital Electronics, DSP, IoT, PCB, and HR.",
+        "Dedicated Interview Mode for timed/focused technical practice.",
+        "Question bookmarking and persistent progress tracking backed by Supabase.",
+        "Clean, responsive React + TypeScript UI with dark/light theme support."
+      ],
+      duration: "Personal Project | React + TypeScript + Supabase",
+      github: "https://github.com/Tamil01-star/CORE_Interview_Preparation",
+      tags: ["React", "TypeScript", "Supabase", "ECE Core"]
+    },
+    techweb: {
+      title: "ECE Career Hub (Progressive Web App)",
+      badge: "✅ Completed",
+      desc: "A mobile-first Progressive Web App (PWA) built for ECE students to explore career domains, top semiconductor/embedded companies, and detailed hardware project blueprints—installable like a native Android app with offline support.",
+      features: [
+        "20 ECE career domains (VLSI, Embedded, FPGA, Robotics, EV, Automotive, Defence, and more).",
+        "160+ curated company resources and 40 detailed Embedded & VLSI project ideas.",
+        "Global search, favorites/bookmarks, and per-project LocalStorage notes.",
+        "Installable PWA with Service Worker offline caching and Material Design UI."
+      ],
+      duration: "Personal Project | PWA + Service Worker",
+      github: "https://github.com/Tamil01-star/Web-Tech",
+      live: "https://Tamil01-star.github.io/Web-Tech/",
+      tags: ["PWA", "HTML/CSS", "JavaScript", "Service Worker"]
+    },
+    smartbus: {
+      title: "SMARTBUS+ — Smart Bus Booking & Automatic Fare Collection System",
+      badge: "✅ Completed",
+      desc: "An IoT-enabled smart transit hardware and cloud solution for cashless, secure public transport. Combines ESP32, RFID RC522, 4x4 keypad booking, GPS tracking, 16x2 LCD feedback, and Firebase cloud wallet integration.",
+      features: [
+        "RFID RC522 contactless card scanning for automated fare collection and autopay wallet deduction.",
+        "4x4 Matrix Keypad supporting manual ticket booking with separated reservation & unreservation modes.",
+        "Real-time GPS bus location tracking synced with Firebase and a companion mobile wallet interface.",
+        "16x2 LCD display, status LEDs, and buzzer for instant passenger boarding and booking feedback."
+      ],
+      duration: "Hardware + IoT Project | ESP32 + RFID + GPS + Firebase",
+      github: "https://github.com/Tamil01-star",
+      tags: ["ESP32", "RFID RC522", "4x4 Keypad", "GPS Tracking", "Firebase"]
+    },
+    wifiextender: {
+      title: "ESP32 Wi-Fi Range Extender (2.4 GHz NAT Router / Repeater)",
+      badge: "✅ Completed",
+      desc: "A DIY hardware networking solution using an ESP32 to extend 2.4 GHz Wi-Fi coverage into dead zones via dual-mode AP+STA routing and lwIP NAPT IPv4 packet forwarding.",
+      features: [
+        "Dual-Mode Routing (AP + STA): connects to an upstream 2.4 GHz router/hotspot while broadcasting a 192.168.4.0/24 SoftAP LAN.",
+        "lwIP NAPT & IPv4 forwarding with DHCP, automatic upstream DNS forwarding, and auto-reconnect.",
+        "Production-style ESP-IDF v5.x firmware with NVS Flash persistent Wi-Fi credentials and an HTTP Web Config Portal (http://192.168.4.1).",
+        "Includes a quick-deploy Arduino-ESP32 v3.x sketch using WiFi.AP.enableNAPT(true)."
+      ],
+      duration: "Embedded Networking Project | C/C++ + ESP-IDF v5.x",
+      github: "https://github.com/Tamil01-star/wifi-range-extender",
+      tags: ["ESP32", "ESP-IDF v5.x", "lwIP NAPT", "C / C++", "NVS Flash"]
     }
   };
 
@@ -613,12 +698,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.getElementById('certModalOverlay');
     const titleEl = document.getElementById('certModalTitle');
     const imgEl = document.getElementById('certModalImg');
+    const pdfEl = document.getElementById('certModalPdf');
     const dlEl = document.getElementById('certModalDl');
     
     if (!overlay) return;
     
     if (titleEl) titleEl.textContent = title;
-    if (imgEl) imgEl.src = imgSrc;
+    const isPdf = typeof imgSrc === 'string' && imgSrc.toLowerCase().endsWith('.pdf');
+    if (isPdf && pdfEl) {
+      if (imgEl) imgEl.style.display = 'none';
+      pdfEl.src = imgSrc + '#toolbar=0&navpanes=0';
+      pdfEl.style.display = 'block';
+    } else {
+      if (pdfEl) {
+        pdfEl.style.display = 'none';
+        pdfEl.src = '';
+      }
+      if (imgEl) {
+        imgEl.src = imgSrc;
+        imgEl.style.display = 'inline-block';
+      }
+    }
     if (dlEl && pdfSrc) {
       dlEl.href = pdfSrc;
       dlEl.style.display = 'inline-block';
@@ -631,6 +731,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.closeCertModal = () => {
     const overlay = document.getElementById('certModalOverlay');
+    const pdfEl = document.getElementById('certModalPdf');
+    if (pdfEl) pdfEl.src = '';
     if (overlay) overlay.classList.remove('active');
   };
 
