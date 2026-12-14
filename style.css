@@ -2258,7 +2258,7 @@ a {
   opacity: 0.78;
 }
 
-.navbar, .nav-dots, .section, .footer {
+.section, .footer {
   position: relative;
   z-index: 2;
 }
@@ -2320,6 +2320,7 @@ a {
 }
 
 .hero-3d-canvas {
+  display: block;
   position: absolute;
   inset: -40px;
   width: calc(100% + 80px);
@@ -2332,10 +2333,14 @@ a {
   position: relative;
   z-index: 2;
   pointer-events: none;
+  width: 240px;
+  height: 240px;
 }
 
 .hero-photo-wrap .profile-photo-frame {
   pointer-events: auto;
+  width: 210px;
+  height: 210px;
   box-shadow: 0 0 45px rgba(0, 229, 255, 0.3), inset 0 0 24px rgba(0, 229, 255, 0.15);
 }
 
@@ -2359,9 +2364,16 @@ a {
   transform-style: preserve-3d;
 }
 
+.about-photo-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .about-floating-chips {
   position: absolute;
-  inset: -12px;
+  inset: -8px;
   pointer-events: none;
   z-index: 4;
 }
@@ -2373,16 +2385,16 @@ a {
   font-family: var(--font-code);
   font-size: 0.78rem;
   color: var(--text-primary);
-  background: rgba(6, 22, 42, 0.85);
+  background: rgba(6, 22, 42, 0.88);
   border: 1px solid rgba(0, 229, 255, 0.35);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 229, 255, 0.2);
   backdrop-filter: blur(12px);
   animation: floatChip 5s ease-in-out infinite;
 }
-.about-chip.chip-1 { top: 8px; left: -12px; animation-delay: 0s; }
-.about-chip.chip-2 { top: 38px; right: -16px; animation-delay: 1.2s; }
-.about-chip.chip-3 { bottom: 135px; left: -18px; animation-delay: 2.1s; }
-.about-chip.chip-4 { bottom: 105px; right: -14px; animation-delay: 0.7s; }
+.about-chip.chip-1 { top: 8px; left: -6px; animation-delay: 0s; }
+.about-chip.chip-2 { top: 24px; right: -10px; animation-delay: 1.2s; }
+.about-chip.chip-3 { bottom: 18px; left: -10px; animation-delay: 2.1s; }
+.about-chip.chip-4 { bottom: 10px; right: -6px; animation-delay: 0.7s; }
 
 @keyframes floatChip {
   0%, 100% { transform: translateY(0px) translateZ(24px); }
@@ -2619,6 +2631,7 @@ a {
   overflow: hidden;
 }
 .contact-3d-canvas {
+  display: block;
   position: absolute;
   right: -6%;
   top: 50%;

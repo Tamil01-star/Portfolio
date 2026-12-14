@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // TYPEWRITER ANIMATION
   // ==========================================================================
   const typewriter = document.getElementById('typewriter');
-  const roles = ["ECE Student", "Embedded Systems Developer", "VLSI Designer", "IoT Creator"];
+  const roles = ["an ECE Student", "an Embedded Systems Developer", "a VLSI Designer", "an IoT Creator"];
   let roleIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
@@ -310,23 +310,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const revealElements = document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up');
   const progressFills = document.querySelectorAll('.learn-fill, .skill-bar-fill');
 
+  const activateReveal = (target) => {
+    target.classList.add('active');
+    const fill = target.querySelector('.learn-fill, .skill-bar-fill');
+    if (fill) {
+      const width = fill.getAttribute('data-width');
+      fill.style.width = `${width}%`;
+    }
+  };
+
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        
-        // Custom check to trigger width transition for progress bars
-        const fill = entry.target.querySelector('.learn-fill, .skill-bar-fill');
-        if (fill) {
-          const width = fill.getAttribute('data-width');
-          fill.style.width = `${width}%`;
-        }
+        activateReveal(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.01, rootMargin: '80px 0px' });
 
   revealElements.forEach(el => revealObserver.observe(el));
   progressFills.forEach(el => revealObserver.observe(el.parentElement));
+
+  const revealVisibleOnScroll = () => {
+    const triggerBottom = window.innerHeight * 0.98;
+    revealElements.forEach(el => {
+      if (!el.classList.contains('active') && el.getBoundingClientRect().top <= triggerBottom) {
+        activateReveal(el);
+      }
+    });
+  };
+  window.addEventListener('scroll', revealVisibleOnScroll, { passive: true });
+  setTimeout(revealVisibleOnScroll, 150);
 
   // Also trigger active dot indicator & Navbar active states on scroll
   const sections = document.querySelectorAll('section');
@@ -720,7 +733,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const isPdf = typeof imgSrc === 'string' && imgSrc.toLowerCase().endsWith('.pdf');
     if (isPdf && pdfEl) {
       if (imgEl) imgEl.style.display = 'none';
-      pdfEl.src = imgSrc + '#toolbar=0&navpanes=0';
+      pdfEl.src = imgSrc + '#view=FitH&toolbar=0&navpanes=0';
       pdfEl.style.display = 'block';
     } else {
       if (pdfEl) {
@@ -734,6 +747,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (dlEl && pdfSrc) {
       dlEl.href = pdfSrc;
+      const isImgDl = /\.(png|jpe?g|webp)$/i.test(pdfSrc);
+      dlEl.textContent = isImgDl ? 'Download Certificate' : 'Download Original PDF';
       dlEl.style.display = 'inline-block';
     } else if (dlEl) {
       dlEl.style.display = 'none';
@@ -1036,20 +1051,6 @@ document.addEventListener('DOMContentLoaded', () => {
           },
         });
       }
-
-      gsap.utils.toArray('.section-header').forEach((header) => {
-        gsap.from(header, {
-          y: 26,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: header,
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      });
     }
   }
 });
