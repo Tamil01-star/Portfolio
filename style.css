@@ -2244,3 +2244,450 @@ a {
   0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
   50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
 }
+
+/* ==========================================================================
+   FUTURISTIC 3D EXPERIENCE & INTERACTIVE UPGRADES
+   ========================================================================== */
+.global-webgl-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.navbar, .nav-dots, .section, .footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Loading Screen Skip Button */
+.intro-skip-btn {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 10002;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(4, 18, 36, 0.78);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  color: var(--text-primary);
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: var(--transition-normal);
+}
+.intro-skip-btn:hover {
+  background: var(--accent-primary);
+  color: var(--bg-base);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.5);
+}
+
+/* Hero Ghost Button & 3D Core Canvas */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 229, 255, 0.32);
+  background: rgba(9, 24, 40, 0.55);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  backdrop-filter: blur(14px);
+  transition: var(--transition-normal);
+}
+.btn-ghost:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.hero-photo-wrap {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-3d-canvas {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  z-index: 0;
+  pointer-events: auto;
+}
+
+.hero-photo-wrap .orbit-container {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-photo-wrap .profile-photo-frame {
+  pointer-events: auto;
+  box-shadow: 0 0 45px rgba(0, 229, 255, 0.3), inset 0 0 24px rgba(0, 229, 255, 0.15);
+}
+
+.hero-3d-hint {
+  position: relative;
+  z-index: 2;
+  margin-top: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--accent-primary);
+  background: rgba(4, 18, 36, 0.7);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+/* About 3D Profile Card + Floating Skill Chips */
+.about-left {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.about-floating-chips {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.about-chip {
+  position: absolute;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  background: rgba(6, 22, 42, 0.85);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 229, 255, 0.2);
+  backdrop-filter: blur(12px);
+  animation: floatChip 5s ease-in-out infinite;
+}
+.about-chip.chip-1 { top: 8px; left: -12px; animation-delay: 0s; }
+.about-chip.chip-2 { top: 38px; right: -16px; animation-delay: 1.2s; }
+.about-chip.chip-3 { bottom: 135px; left: -18px; animation-delay: 2.1s; }
+.about-chip.chip-4 { bottom: 105px; right: -14px; animation-delay: 0.7s; }
+
+@keyframes floatChip {
+  0%, 100% { transform: translateY(0px) translateZ(24px); }
+  50% { transform: translateY(-9px) translateZ(34px); }
+}
+
+/* Interactive 3D Skill Orbit & Inspector */
+.skills-3d-showcase {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.skills-orbit-viewport {
+  position: relative;
+  height: 410px;
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 24px;
+  background: radial-gradient(circle at center, rgba(0, 229, 255, 0.09) 0%, rgba(4, 18, 36, 0.45) 70%);
+  border: 1px solid rgba(0, 229, 255, 0.16);
+}
+
+.skills-orbit-core {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 229, 255, 0.32), rgba(0, 70, 140, 0.65));
+  border: 1.5px solid rgba(0, 229, 255, 0.65);
+  box-shadow: 0 0 40px rgba(0, 229, 255, 0.38), inset 0 0 22px rgba(0, 229, 255, 0.25);
+  z-index: 3;
+  text-align: center;
+}
+
+.orbit-core-label {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+}
+.orbit-core-sub {
+  font-family: var(--font-code);
+  font-size: 0.65rem;
+  color: var(--accent-primary);
+  margin-top: 2px;
+}
+
+.skills-orbit-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.orbit-skill-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(6, 22, 42, 0.88);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.orbit-skill-node:hover,
+.orbit-skill-node.active {
+  border-color: var(--accent-primary);
+  background: rgba(0, 229, 255, 0.16);
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.45);
+  z-index: 10 !important;
+}
+
+.orbit-skill-node.is-dimmed {
+  opacity: 0.22 !important;
+  filter: grayscale(0.6);
+}
+
+.skill-inspector {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inspector-badge {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.inspector-level {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.inspector-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.inspector-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+}
+
+.inspector-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.inspector-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.inspector-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inode {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.inode.active, .inode:hover {
+  color: var(--bg-base);
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* Education Animated Energy Timeline Path */
+.timeline {
+  position: relative;
+}
+.timeline-progress-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 0%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--accent-primary), #7b2fbe, var(--accent-primary));
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.75);
+  border-radius: 999px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 3D Perspective Tilt & Specular Sheen on Cards */
+[data-tilt-3d],
+.project-card,
+.cert-flip-card,
+.timeline-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 229, 255, 0.14),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+.project-card:hover::after {
+  opacity: 1;
+}
+
+/* Contact 3D Network Globe */
+.contact-section {
+  overflow: hidden;
+}
+.contact-3d-canvas {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 620px;
+  height: 620px;
+  z-index: 0;
+  pointer-events: auto;
+  opacity: 0.72;
+}
+.contact-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Responsive 3D Adjustments */
+@media (max-width: 992px) {
+  .skills-3d-showcase {
+    grid-template-columns: 1fr;
+  }
+  .skills-orbit-viewport {
+    height: 360px;
+  }
+  .contact-3d-canvas {
+    width: 420px;
+    height: 420px;
+    opacity: 0.42;
+    right: -12%;
+  }
+  .timeline-progress-line {
+    left: 20px;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-photo-wrap {
+    min-height: 340px;
+  }
+  .hero-3d-canvas {
+    inset: -15px;
+    width: calc(100% + 30px);
+    height: calc(100% + 30px);
+  }
+  .about-floating-chips {
+    display: none;
+  }
+  .skills-orbit-viewport {
+    height: 320px;
+  }
+  .orbit-skill-node {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+  }
+  .contact-3d-canvas {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-webgl-bg,
+  .hero-3d-canvas,
+  .contact-3d-canvas {
+    display: none !important;
+  }
+  .about-chip {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

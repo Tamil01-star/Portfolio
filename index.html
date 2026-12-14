@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Global Interactive 3D WebGL Background -->
+  <canvas id="globalWebglBg" class="global-webgl-bg" aria-hidden="true"></canvas>
+
   <!-- Custom Cursor -->
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
@@ -28,6 +31,7 @@
         </button>
       </div>
     </div>
+    <button type="button" class="intro-skip-btn" id="introSkipBtn">Skip Intro →</button>
   </div>
 
   <!-- Scroll Progress Bar -->
@@ -115,8 +119,9 @@
 
         <!-- CTA Buttons -->
         <div class="hero-btns">
-          <a href="#projects" class="btn-primary" id="viewWorkBtn">View My Work</a>
-          <a href="javascript:void(0)" onclick="openCertModal('Tamilselvan_B_Resume-PDF.pdf', 'Resume Preview', 'Tamilselvan_B_Resume-PDF.pdf')" class="btn-secondary" id="downloadCvBtn">📄 View Resume</a>
+          <a href="#projects" class="btn-primary magnetic-btn" id="viewWorkBtn">View My Work</a>
+          <a href="javascript:void(0)" onclick="openCertModal('Tamilselvan_B_Resume-PDF.pdf', 'Resume Preview', 'Tamilselvan_B_Resume-PDF.pdf')" class="btn-secondary magnetic-btn" id="downloadCvBtn">📄 View Resume</a>
+          <a href="#contact" class="btn-ghost magnetic-btn" id="heroContactBtn">💬 Contact Me</a>
         </div>
 
         <!-- Social Icons -->
@@ -136,13 +141,15 @@
         </div>
       </div>
 
-      <!-- Right: Photo -->
+      <!-- Right: Interactive 3D Sphere + Holographic Profile -->
       <div class="hero-photo-wrap">
+        <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
         <div class="orbit-container">
-          <div class="profile-photo-frame">
+          <div class="profile-photo-frame" data-tilt-3d>
             <img src="profile.jpg" alt="Tamilselvan B" class="profile-photo" />
           </div>
         </div>
+        <div class="hero-3d-hint">⚡ Interactive 3D Core — Move Cursor</div>
       </div>
     </div>
 
@@ -163,8 +170,14 @@
       </div>
 
       <div class="about-grid">
-        <!-- Left: Photo + Badge -->
-        <div class="about-left reveal-left">
+        <!-- Left: Interactive 3D Profile Card + Floating Skill Chips -->
+        <div class="about-left reveal-left" data-tilt-3d>
+          <div class="about-floating-chips" aria-hidden="true">
+            <span class="about-chip chip-1">🤖 Embedded</span>
+            <span class="about-chip chip-2">🔬 VLSI</span>
+            <span class="about-chip chip-3">📡 IoT</span>
+            <span class="about-chip chip-4">🐍 Python / C</span>
+          </div>
           <div class="about-hexframe">
             <div class="hex-wrap">
               <img src="about-photo.jpg" alt="Tamilselvan B" class="about-photo" />
@@ -312,33 +325,35 @@
         </div>
       </div>
 
-      <!-- Skill Bars -->
-      <div class="skill-bars-section reveal-up">
-        <h3 class="bars-title">Proficiency Levels</h3>
-        <div class="skill-bars">
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>Python</span><span>70%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+      <!-- Interactive 3D Orbital Skill Visualization -->
+      <div class="skills-3d-showcase reveal-up">
+        <div class="skills-orbit-viewport" id="skillsOrbitViewport">
+          <div class="skills-orbit-core">
+            <span class="orbit-core-label">ECE TECH</span>
+            <span class="orbit-core-sub">3D MATRIX</span>
           </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>C Programming</span><span>75%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+          <div class="skills-orbit-ring" id="skillsOrbitRing"></div>
+        </div>
+
+        <div class="skill-inspector glass-card" id="skillInspector">
+          <div class="inspector-header">
+            <span class="inspector-badge" id="inspectorCategory">ALL DOMAINS</span>
+            <span class="inspector-level" id="inspectorLevel">75%</span>
           </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>Embedded Systems</span><span>65%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+          <div class="inspector-main">
+            <div class="inspector-icon" id="inspectorIcon">⚡</div>
+            <div>
+              <h3 class="inspector-title" id="inspectorTitle">Arduino &amp; Embedded Systems</h3>
+              <p class="inspector-desc" id="inspectorDesc">Hover or select any floating 3D skill node to inspect domain proficiency and engineering focus.</p>
+            </div>
           </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>VLSI Design</span><span>55%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="55"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>IoT / ESP32</span><span>60%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="60"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-label"><span>Arduino</span><span>75%</span></div>
-            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+          <div class="inspector-nodes" id="inspectorNodes">
+            <span class="inode active">Python (70%)</span>
+            <span class="inode">C Programming (75%)</span>
+            <span class="inode">Embedded Systems (65%)</span>
+            <span class="inode">VLSI Design (55%)</span>
+            <span class="inode">IoT / ESP32 (60%)</span>
+            <span class="inode">Arduino (75%)</span>
           </div>
         </div>
       </div>
@@ -355,7 +370,8 @@
         <div class="section-line"></div>
       </div>
 
-      <div class="timeline">
+      <div class="timeline" id="educationTimeline">
+        <div class="timeline-progress-line" id="timelineProgressLine" aria-hidden="true"></div>
         <!-- B.E. -->
         <div class="timeline-item left reveal-left">
           <div class="timeline-dot">🎓</div>
@@ -1072,6 +1088,7 @@
   <!-- ===== CONTACT SECTION ===== -->
   <section id="contact" class="section contact-section">
     <div class="section-bg-mesh"></div>
+    <canvas id="contact3dCanvas" class="contact-3d-canvas" aria-hidden="true"></canvas>
     <div class="container">
       <div class="section-header">
         <div class="section-line"></div>
@@ -1209,6 +1226,11 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
 
-  <script src="script.js"></script>
+  <!-- 3D & Motion Libraries (CDN with graceful fallback) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="three-scenes.js"></script>
+  <script defer src="script.js"></script>
 </body>
 </html>

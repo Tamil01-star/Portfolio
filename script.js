@@ -50,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const loadingScreen = document.getElementById('loadingScreen');
   const introVideo = document.getElementById('introVideo');
   const introClickOverlay = document.getElementById('introClickOverlay');
+  const introSkipBtn = document.getElementById('introSkipBtn');
 
   if (loadingScreen && introVideo) {
     const hideScreen = () => {
@@ -57,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
       loadingScreen.dataset.hidden = 'true';
       loadingScreen.style.opacity = '0';
       loadingScreen.style.visibility = 'hidden';
+      try { introVideo.pause(); } catch (_) {}
       document.body.classList.add('loaded');
       startTypewriter();
       animateCounters();
@@ -82,6 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Show click overlay — wait for user click to enable sound
     if (introClickOverlay) {
       introClickOverlay.addEventListener('click', startVideo);
+    }
+    if (introSkipBtn) {
+      introSkipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hideScreen();
+      });
     }
 
   } else if (loadingScreen) {
@@ -380,6 +388,11 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => badge.style.display = 'none', 300);
         }
       });
+
+      // Sync 3D skill orbit filter if initialized
+      if (typeof window.__filterSkillOrbit === 'function') {
+        window.__filterSkillOrbit(filterValue);
+      }
     });
   });
 
@@ -849,5 +862,194 @@ document.addEventListener('DOMContentLoaded', () => {
     backToTop.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+  }
+
+  // ==========================================================================
+  // INTERACTIVE 3D SKILL ORBIT & INSPECTOR HUD
+  // ==========================================================================
+  const orbitRing = document.getElementById('skillsOrbitRing');
+  const orbitViewport = document.getElementById('skillsOrbitViewport');
+  const inspectorCategory = document.getElementById('inspectorCategory');
+  const inspectorLevel = document.getElementById('inspectorLevel');
+  const inspectorIcon = document.getElementById('inspectorIcon');
+  const inspectorTitle = document.getElementById('inspectorTitle');
+  const inspectorDesc = document.getElementById('inspectorDesc');
+  const inspectorNodes = document.getElementById('inspectorNodes');
+
+  if (orbitRing && orbitViewport) {
+    const skillsData = [
+      { name: 'Python', icon: '🐍', category: 'programming', level: '70%', desc: 'Scripting, automation, data analysis, and AI/ML foundations.' },
+      { name: 'C Programming', icon: '💻', category: 'programming', level: '75%', desc: 'Structured firmware logic, pointers, and embedded memory efficiency.' },
+      { name: 'VLSI Design', icon: '🔬', category: 'hardware', level: '55%', desc: 'CMOS OTA topologies, digital logic synthesis, and SPICE simulation.' },
+      { name: 'Embedded Systems', icon: '🤖', category: 'hardware', level: '65%', desc: 'Microcontroller interfacing, timers, interrupts, and real-time control.' },
+      { name: 'IoT Applications', icon: '📡', category: 'hardware', level: '60%', desc: 'Connected sensor telemetry, Firebase/Google Sheets cloud pipelines.' },
+      { name: 'Arduino', icon: '⚡', category: 'hardware', level: '75%', desc: 'Rapid hardware prototyping with sensors, LCDs, relays, and actuators.' },
+      { name: 'ESP32', icon: '📟', category: 'hardware', level: '65%', desc: 'Dual-mode Wi-Fi/BLE, lwIP NAPT routing, and ESP-IDF v5.x firmware.' },
+      { name: 'Power Electronics', icon: '🔋', category: 'hardware', level: '60%', desc: 'Boost converters, piezoelectric harvesting, and voltage regulation.' },
+      { name: 'EDA Tools', icon: '🛠️', category: 'tools', level: '60%', desc: 'Circuit simulation, schematic capture, and layout verification.' },
+      { name: 'Circuit Design', icon: '📐', category: 'tools', level: '65%', desc: 'Analog & digital PCB/breadboard circuit architecture.' },
+      { name: 'Proteus', icon: '💡', category: 'tools', level: '60%', desc: 'Microcontroller & mixed-signal virtual hardware simulation.' },
+      { name: 'Git & GitHub', icon: '🐙', category: 'tools', level: '70%', desc: 'Version control, branching, and collaborative project deployment.' }
+    ];
+
+    const orbitNodes = [];
+    let orbitAngle = 0;
+    let orbitPaused = false;
+
+    const selectSkill = (skill, activeBtn) => {
+      orbitNodes.forEach(n => n.el.classList.remove('active'));
+      if (activeBtn) activeBtn.classList.add('active');
+      if (inspectorCategory) inspectorCategory.textContent = skill.category.toUpperCase();
+      if (inspectorLevel) inspectorLevel.textContent = skill.level;
+      if (inspectorIcon) inspectorIcon.textContent = skill.icon;
+      if (inspectorTitle) inspectorTitle.textContent = skill.name;
+      if (inspectorDesc) inspectorDesc.textContent = skill.desc;
+    };
+
+    skillsData.forEach((skill, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'orbit-skill-node';
+      btn.dataset.category = skill.category;
+      btn.innerHTML = `<span>${skill.icon}</span><span>${skill.name}</span>`;
+      btn.addEventListener('mouseenter', () => {
+        orbitPaused = true;
+        selectSkill(skill, btn);
+      });
+      btn.addEventListener('click', () => selectSkill(skill, btn));
+      orbitRing.appendChild(btn);
+      orbitNodes.push({ el: btn, skill, baseAngle: (idx / skillsData.length) * Math.PI * 2 });
+    });
+
+    orbitViewport.addEventListener('mouseleave', () => {
+      orbitPaused = false;
+    });
+
+    if (inspectorNodes) {
+      inspectorNodes.querySelectorAll('.inode').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          inspectorNodes.querySelectorAll('.inode').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          const match = orbitNodes.find(n => chip.textContent.toLowerCase().includes(n.skill.name.toLowerCase().split(' ')[0]));
+          if (match) selectSkill(match.skill, match.el);
+        });
+      });
+    }
+
+    window.__filterSkillOrbit = (cat) => {
+      orbitNodes.forEach(({ el, skill }) => {
+        if (cat === 'all' || skill.category === cat) {
+          el.classList.remove('is-dimmed');
+        } else {
+          el.classList.add('is-dimmed');
+        }
+      });
+    };
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const renderOrbit = () => {
+      const w = orbitViewport.clientWidth || 500;
+      const h = orbitViewport.clientHeight || 380;
+      const rx = Math.min(w * 0.37, 210);
+      const ry = Math.min(h * 0.32, 130);
+
+      if (!orbitPaused && !prefersReduced) {
+        orbitAngle += 0.0045;
+      }
+
+      orbitNodes.forEach((item, i) => {
+        const a = item.baseAngle + orbitAngle;
+        const x = Math.cos(a) * rx;
+        const y = Math.sin(a) * ry + Math.sin(a * 2 + i) * 10;
+        const depth = (Math.sin(a) + 1) / 2; // 0 (back) to 1 (front)
+        const scale = 0.78 + depth * 0.32;
+        const opacity = item.el.classList.contains('is-dimmed') ? 0.22 : (0.55 + depth * 0.45);
+        item.el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        item.el.style.opacity = opacity.toFixed(2);
+        item.el.style.zIndex = String(Math.round(depth * 10));
+      });
+
+      if (!prefersReduced) {
+        requestAnimationFrame(renderOrbit);
+      }
+    };
+    renderOrbit();
+  }
+
+  // ==========================================================================
+  // 3D PERSPECTIVE TILT CARDS & MAGNETIC BUTTONS
+  // ==========================================================================
+  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!isTouchDevice && !prefersReducedMotion) {
+    const tiltTargets = document.querySelectorAll('.project-card, [data-tilt-3d], .cert-flip-card, .timeline-card');
+    tiltTargets.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -10;
+        const ry = ((x / rect.width) - 0.5) * 10;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    const magneticTargets = document.querySelectorAll('.magnetic-btn, .proj-btn, .proj-gh-btn');
+    magneticTargets.forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const dy = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // ==========================================================================
+  // GSAP & SCROLLTRIGGER CINEMATIC ANIMATIONS
+  // ==========================================================================
+  if (!prefersReducedMotion && typeof window.gsap !== 'undefined') {
+    const gsap = window.gsap;
+    if (typeof window.ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(window.ScrollTrigger);
+
+      const timelineProgress = document.getElementById('timelineProgressLine');
+      const eduTimeline = document.getElementById('educationTimeline');
+      if (timelineProgress && eduTimeline) {
+        gsap.to(timelineProgress, {
+          height: '100%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: eduTimeline,
+            start: 'top 70%',
+            end: 'bottom 75%',
+            scrub: 0.6,
+          },
+        });
+      }
+
+      gsap.utils.toArray('.section-header').forEach((header) => {
+        gsap.from(header, {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    }
   }
 });
