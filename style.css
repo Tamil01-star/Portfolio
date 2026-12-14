@@ -2333,14 +2333,14 @@ a {
   position: relative;
   z-index: 2;
   pointer-events: none;
-  width: 240px;
-  height: 240px;
+  width: 310px;
+  height: 310px;
 }
 
 .hero-photo-wrap .profile-photo-frame {
   pointer-events: auto;
-  width: 210px;
-  height: 210px;
+  width: 280px;
+  height: 280px;
   box-shadow: 0 0 45px rgba(0, 229, 255, 0.3), inset 0 0 24px rgba(0, 229, 255, 0.15);
 }
 
@@ -2688,6 +2688,81 @@ a {
   }
   .contact-3d-canvas {
     display: none;
+  }
+}
+
+/* Inline Certificate Card Swap / Flip */
+.cert-flip-card {
+  height: 250px;
+}
+
+.cert-flip-card.is-flipped .cert-inner {
+  transform: rotateY(180deg);
+}
+
+.cert-back {
+  padding: 10px !important;
+  justify-content: space-between;
+  background: rgba(4, 16, 32, 0.94);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  overflow: hidden;
+}
+
+.cert-back-img-wrap {
+  width: 100%;
+  height: calc(100% - 34px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #061222;
+}
+
+.cert-back-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cert-back-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+}
+
+.cert-back-hint {
+  color: var(--text-secondary);
+}
+
+.cert-back-dl {
+  color: var(--accent-primary);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  padding: 2px 9px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.cert-back-dl:hover {
+  background: var(--accent-primary);
+  color: var(--bg-base);
+}
+
+@media (max-width: 768px) {
+  .hero-photo-wrap .orbit-container {
+    width: 240px;
+    height: 240px;
+  }
+  .hero-photo-wrap .profile-photo-frame {
+    width: 215px;
+    height: 215px;
   }
 }
 

@@ -1002,6 +1002,41 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
+  // INLINE CERTIFICATE CARD SWAP / FLIP (No modal / no new tab)
+  // ==========================================================================
+  document.querySelectorAll('.cert-flip-card').forEach((card) => {
+    const onclickAttr = card.getAttribute('onclick') || '';
+    const match = onclickAttr.match(/openCertModal\(\s*'([^']*)'\s*,\s*'([^']*)'(?:\s*,\s*'([^']*)')?\s*\)/);
+    if (!match) return;
+
+    const imgSrc = match[1];
+    const title = match[2];
+    const dlSrc = match[3] || imgSrc;
+    card.removeAttribute('onclick');
+
+    const inner = card.querySelector('.cert-inner');
+    if (inner && !inner.querySelector('.cert-back')) {
+      const back = document.createElement('div');
+      back.className = 'cert-back glass-card';
+      back.innerHTML = `
+        <div class="cert-back-img-wrap">
+          <img class="cert-back-img" src="${imgSrc}" alt="${title}" loading="lazy" />
+        </div>
+        <div class="cert-back-bar">
+          <span class="cert-back-hint">↺ Click to flip back</span>
+          <a class="cert-back-dl" href="${dlSrc}" download onclick="event.stopPropagation()">Download</a>
+        </div>
+      `;
+      inner.appendChild(back);
+    }
+
+    card.addEventListener('click', () => {
+      card.style.transform = '';
+      card.classList.toggle('is-flipped');
+    });
+  });
+
+  // ==========================================================================
   // 3D PERSPECTIVE TILT CARDS & MAGNETIC BUTTONS
   // ==========================================================================
   const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
@@ -1011,6 +1046,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tiltTargets = document.querySelectorAll('.project-card, [data-tilt-3d], .cert-flip-card, .timeline-card');
     tiltTargets.forEach((card) => {
       card.addEventListener('mousemove', (e) => {
+        if (card.classList.contains('is-flipped')) return;
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
