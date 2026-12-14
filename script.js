@@ -339,6 +339,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
   window.addEventListener('scroll', revealVisibleOnScroll, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(revealVisibleOnScroll, 60));
+  document.querySelectorAll('.nav-link, .dot, .btn-ghost, .btn-primary').forEach(link => {
+    link.addEventListener('click', () => setTimeout(revealVisibleOnScroll, 120));
+  });
   setTimeout(revealVisibleOnScroll, 150);
 
   // Also trigger active dot indicator & Navbar active states on scroll
@@ -732,7 +736,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (titleEl) titleEl.textContent = title;
     const isPdf = typeof imgSrc === 'string' && imgSrc.toLowerCase().endsWith('.pdf');
     if (isPdf && pdfEl) {
-      if (imgEl) imgEl.style.display = 'none';
+      if (imgEl) {
+        imgEl.style.display = 'none';
+        imgEl.removeAttribute('src');
+      }
       pdfEl.src = imgSrc + '#view=FitH&toolbar=0&navpanes=0';
       pdfEl.style.display = 'block';
     } else {
@@ -741,8 +748,9 @@ document.addEventListener('DOMContentLoaded', () => {
         pdfEl.src = '';
       }
       if (imgEl) {
-        imgEl.src = imgSrc;
+        imgEl.removeAttribute('src');
         imgEl.style.display = 'inline-block';
+        imgEl.src = imgSrc;
       }
     }
     if (dlEl && pdfSrc) {
@@ -759,7 +767,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.closeCertModal = () => {
     const overlay = document.getElementById('certModalOverlay');
+    const imgEl = document.getElementById('certModalImg');
     const pdfEl = document.getElementById('certModalPdf');
+    if (imgEl) imgEl.removeAttribute('src');
     if (pdfEl) pdfEl.src = '';
     if (overlay) overlay.classList.remove('active');
   };
